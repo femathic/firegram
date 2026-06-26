@@ -1,5 +1,4 @@
 import * as firebase from 'firebase';
-import 'firebase/storage';
 import 'firebase/firestore';
 
 const firebaseConfig = {
@@ -16,6 +15,5 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 firebase.analytics();
 
-export const projectStorage = firebase.storage();
 export const projectFirestore = firebase.firestore();
 export const timestamp = firebase.firestore.FieldValue.serverTimestamp;

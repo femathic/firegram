@@ -1,7 +1,7 @@
 [
   {
-    "origin": ["http://localhost:3000", "https://firegrampix.netlify.app/"],
-    "method": ["GET"],
+    "origin": ["http://localhost:3000", "https://firegrampix.netlify.app"],
+    "method": ["GET", "HEAD"],
     "responseHeader": ["Content-Type", "Content-Disposition"],
     "maxAgeSeconds": 3600
   }

@@ -1,5 +1,20 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Firebase Storage CORS
+
+Image downloads in the gallery use `fetch(..., { mode: 'cors' })`, so the
+Storage bucket must allow the app's origins. The allowed origins live in
+[`firebase-storage-cors.json`](./firebase-storage-cors.json). Editing that file
+does nothing on its own — you must apply it to the bucket:
+
+```sh
+gsutil cors set firebase-storage-cors.json gs://firegram-b5fdf.appspot.com
+```
+
+> Note: CORS origins are matched exactly against the browser's `Origin` header,
+> which is just scheme + host (no trailing slash or path). For example, use
+> `https://firegrampix.netlify.app`, not `https://firegrampix.netlify.app/`.
+
 ## Available Scripts
 
 In the project directory, you can run:

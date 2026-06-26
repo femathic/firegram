@@ -7,6 +7,22 @@ import { ImageInterface } from '../utils/interface';
 import useUpdateLogger from '../hooks/useUpdateLogger';
 import Loader from './loader';
 
+// Shown when an image fails to load (e.g. legacy images whose files are no
+// longer reachable). Inline SVG so there is no extra network request.
+const FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#e5e7eb"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#9ca3af">Image unavailable</text>
+</svg>`;
+const FALLBACK_IMAGE = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(FALLBACK_SVG)}`;
+
+const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>): void => {
+  const img = e.currentTarget;
+  if (img.src !== FALLBACK_IMAGE) {
+    img.onerror = null;
+    img.src = FALLBACK_IMAGE;
+  }
+};
+
 const ImageGrid = () => {
   const { docs }: { docs: ImageInterface[] } = useFirestore('images');
   useUpdateLogger(docs);
@@ -43,6 +59,7 @@ const ImageGrid = () => {
           <motion.img
             src={image.url}
             alt={image.name}
+            onError={handleImageError}
             className="min-w-full min-h-full shadow-lg rounded"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -114,7 +131,7 @@ const ImageGrid = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.95 }}
               >
-                <img src={image.url} alt={image.name} width="1000" height="1000" className="min-w-full min-h-full shadow-xl rounded" loading="lazy" />
+                <img src={image.url} alt={image.name} onError={handleImageError} width="1000" height="1000" className="min-w-full min-h-full shadow-xl rounded" loading="lazy" />
               </motion.button>
               <button
                 type="button"

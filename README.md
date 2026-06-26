@@ -1,19 +1,30 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Firebase Storage CORS
+## Configuration
 
-Image downloads in the gallery use `fetch(..., { mode: 'cors' })`, so the
-Storage bucket must allow the app's origins. The allowed origins live in
-[`firebase-storage-cors.json`](./firebase-storage-cors.json). Editing that file
-does nothing on its own — you must apply it to the bucket:
+Copy [`.env.example`](./.env.example) to `.env` and fill in the values.
 
-```sh
-gsutil cors set firebase-storage-cors.json gs://firegram-b5fdf.appspot.com
-```
+The app uses two services:
 
-> Note: CORS origins are matched exactly against the browser's `Origin` header,
-> which is just scheme + host (no trailing slash or path). For example, use
-> `https://firegrampix.netlify.app`, not `https://firegrampix.netlify.app/`.
+- **Firestore** (Firebase) stores the gallery listing (image URLs, names,
+  timestamps). This works on Firebase's free Spark plan.
+- **Cloudinary** hosts the image files. Image hosting was moved off Firebase
+  Storage because Cloud Storage for Firebase
+  [no longer supports the free Spark plan](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024)
+  (it returns HTTP 402). Cloudinary has a free tier and supports unsigned
+  uploads directly from the browser, so no backend is required.
+
+### Cloudinary setup
+
+1. Create a free account at [cloudinary.com](https://cloudinary.com/) and note
+   your **cloud name** (Dashboard → Account Details).
+2. Create an **unsigned** upload preset: Settings → Upload → Upload presets →
+   Add upload preset → set *Signing Mode* to **Unsigned**.
+3. Put the cloud name and preset name in your `.env` as
+   `REACT_APP_CLOUDINARY_CLOUD_NAME` and `REACT_APP_CLOUDINARY_UPLOAD_PRESET`.
+
+> Cloudinary delivery URLs are served with permissive CORS, so the gallery's
+> in-app image download works without any extra configuration.
 
 ## Available Scripts
 
